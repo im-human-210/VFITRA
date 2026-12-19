@@ -1,0 +1,59 @@
+name: Feature request
+description: Suggest an improvement that keeps VFITRA free, private and offline.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea. VFITRA stays completely free, has no ads and no paid features, and works without an internet connection. Please explain how your idea fits those rules.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Onboarding
+        - Home
+        - Workouts or exercise library
+        - Workout player
+        - Meals
+        - Water tracker
+        - Progress
+        - Reminders or notifications
+        - Settings, theme or language
+        - Accessibility
+        - Documentation or store listing
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the need or difficulty you have today.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+      description: Describe your idea in simple words.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Other options you considered
+      description: Optional. Tell us about any workarounds or other ideas.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This idea works fully offline and does not need an account, ads or payments.
+          required: true
+        - label: I searched existing issues and did not find the same request.
+          required: true

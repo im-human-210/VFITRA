@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VFITRA design previews</title>
+<style>
+@font-face { font-family: 'Manrope'; src: url('../../app/src/main/res/font/manrope_variable.ttf') format('truetype'); font-weight: 200 800; font-style: normal; }
+@font-face { font-family: 'Noto Nastaliq Urdu'; src: url('../../app/src/main/res/font/noto_nastaliq_urdu.ttf') format('truetype'); font-weight: 400 700; font-style: normal; }
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+html, body { margin: 0; padding: 0; background: #000; font-family: 'Manrope', sans-serif; }
+svg { display: block; }
+.ic { width: 20px; height: 20px; flex: none; }
+.phone { display: none; width: 360px; height: 640px; zoom: 3; position: relative; overflow: hidden; flex-direction: column; }
+.phone.active { display: flex; }
+.light {
+  --bg:#F6F5F0; --surface:#FFFFFF; --surfaceAlt:#F0EFE9; --text:#1B201C; --text2:#667068;
+  --border:#E3E1D9; --borderStrong:#CECDC3; --primary:#4F7157; --onPrimary:#FFFFFF;
+  --primaryContainer:#DDE9DB; --onPrimaryContainer:#1E3524; --lime:#A8CC5A; --onLime:#1E2C0B;
+  --water:#3D7FA5; --waterContainer:#DDECF4; --onWater:#123B52; --success:#3E7A52;
+  --successContainer:#DDEDDF; --onSuccessContainer:#183D25; --warm:#A46F49;
+  --heroTop:#243D2E; --heroBottom:#14241B; --onHero:#F3F5EF; --onHeroMuted:#BECABF;
+  background: var(--bg); color: var(--text);
+}
+.dark {
+  --bg:#0E1210; --surface:#171C19; --surfaceAlt:#1F2621; --text:#EDF2EC; --text2:#9FABA2;
+  --border:#2C3630; --borderStrong:#3D4A41; --primary:#A9CBAA; --onPrimary:#12301D;
+  --primaryContainer:#2A4433; --onPrimaryContainer:#D4E8D3; --lime:#BEDA77; --onLime:#1E2C0B;
+  --water:#84C2E6; --waterContainer:#1B3442; --onWater:#CDE8F7; --success:#8FC7A0;
+  --successContainer:#203A2A; --onSuccessContainer:#CDEBD5; --warm:#D9B08B;
+  --heroTop:#274132; --heroBottom:#14241B; --onHero:#F3F5EF; --onHeroMuted:#BECABF;
+  background: var(--bg); color: var(--text);
+}
+.status { height: 34px; flex: none; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 22px 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .1px; }
+.status .sicons { display: flex; align-items: center; gap: 5px; }
+.sig { display: flex; align-items: flex-end; gap: 1.5px; height: 10px; }
+.sig i { display: block; width: 2.4px; background: currentColor; border-radius: 1px; }
+.sig i:nth-child(1) { height: 3px; } .sig i:nth-child(2) { height: 5px; } .sig i:nth-child(3) { height: 7px; } .sig i:nth-child(4) { height: 10px; }
+.batt { width: 21px; height: 10px; border: 1.4px solid currentColor; border-radius: 3px; padding: 1.5px; position: relative; }
+.batt:after { content: ''; position: absolute; right: -3.5px; top: 2px; width: 2px; height: 4px; background: currentColor; border-radius: 0 1px 1px 0; }
+.batt i { display: block; width: 76%; height: 100%; background: currentColor; border-radius: 1px; }
+.scroll { flex: 1; min-height: 0; overflow: hidden; padding: 0 20px 8px; }
+.rtl { direction: rtl; }
+.ur { font-family: 'Noto Nastaliq Urdu', serif; }
+.page-head { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0 8px; }
+.page-head h1 { font-size: 24px; line-height: 1.22; font-weight: 700; margin: 0; letter-spacing: -.25px; }
+.page-head p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.35; color: var(--text2); }
+.logo { width: 46px; height: 46px; border-radius: 14px; object-fit: contain; margin-left: auto; flex: none; display: block; }
+.sec-title { display: flex; justify-content: space-between; align-items: center; margin: 13px 0 8px; }
+.sec-title h3 { font-size: 15px; line-height: 1.25; font-weight: 700; margin: 0; }
+.sec-title span { font-size: 11px; line-height: 1.25; font-weight: 700; color: var(--primary); letter-spacing: .3px; }
+.tag { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 999px; font-size: 10px; line-height: 1.2; font-weight: 700; letter-spacing: .35px; background: var(--surfaceAlt); color: var(--text2); white-space: nowrap; }
+.tag.lime { background: rgba(168,204,90,.18); color: var(--lime); }
+.tag.green { background: var(--primaryContainer); color: var(--onPrimaryContainer); }
+.tag.hero { background: rgba(255,255,255,.12); color: var(--onHero); }
+.tag.hero-dim { background: rgba(255,255,255,.10); color: var(--onHeroMuted); }
+.btn { display: flex; align-items: center; justify-content: center; gap: 7px; height: 46px; padding: 0 14px; border-radius: 14px; font-weight: 700; font-size: 14px; line-height: 1; white-space: nowrap; }
+.btn .ic { width: 19px; height: 19px; }
+.btn-lime { background: var(--lime); color: var(--onLime); }
+.btn-primary { background: var(--primary); color: var(--onPrimary); }
+.btn-soft { background: var(--surfaceAlt); color: var(--text); border: 1px solid var(--border); }
+.btn-water { background: var(--water); color: #FFFFFF; }
+.btn-round { width: 46px; height: 46px; border-radius: 50%; background: var(--surfaceAlt); color: var(--text2); display: flex; align-items: center; justify-content: center; flex: none; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; }
+.bottom-nav { flex: none; height: 60px; background: var(--surface); border-top: 1px solid var(--border); display: flex; padding: 4px 4px 3px; }
+.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; line-height: 1.2; font-weight: 600; color: var(--text2); }
+.nav-item .ico-wrap { width: 54px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--text2); }
+.nav-item .ic { width: 21px; height: 21px; }
+.nav-item.active { color: var(--text); }
+.nav-item.active .ico-wrap { background: var(--primaryContainer); color: var(--onPrimaryContainer); }
+
+/* ---------- Home ---------- */
+.hero { position: relative; overflow: hidden; border-radius: 24px; padding: 18px; background: linear-gradient(155deg, var(--heroTop), var(--heroBottom)); color: var(--onHero); }
+.hero:before { content: ''; position: absolute; width: 190px; height: 190px; border-radius: 50%; right: -60px; top: -80px; background: rgba(184,222,102,.08); }
+.hero:after { content: ''; position: absolute; width: 110px; height: 110px; border-radius: 50%; right: 18px; bottom: -64px; background: rgba(255,255,255,.04); }
+.hero > * { position: relative; z-index: 1; }
+.hero-top { display: flex; align-items: center; gap: 8px; }
+.hero h2 { margin: 10px 0 7px; font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -.1px; }
+.meta { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.2; font-weight: 600; color: var(--onHeroMuted); }
+.meta .ic { width: 15px; height: 15px; }
+.meta .gap { width: 10px; }
+.hero .btn { margin-top: 15px; height: 45px; }
+.water-card { padding: 16px; }
+.water-top { display: flex; align-items: center; gap: 11px; }
+.badge { width: 40px; height: 40px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex: none; background: var(--waterContainer); color: var(--water); }
+.badge .ic { width: 21px; height: 21px; }
+.water-title { font-size: 15.5px; line-height: 1.25; font-weight: 600; }
+.sub { font-size: 11.5px; line-height: 1.35; color: var(--text2); }
+.water-body { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.water-num { font-size: 30px; line-height: 1.1; font-weight: 700; color: var(--water); letter-spacing: -.5px; }
+.water-left { flex: 1; min-width: 0; }
+.water-btns { display: flex; align-items: center; gap: 8px; margin-top: 13px; }
+.water-btns .btn { flex: 1; height: 43px; font-size: 13.5px; padding: 0 6px; }
+.water-btns .btn-soft { flex: 0 0 auto; }
+.water-btns .btn-round { width: 43px; height: 43px; }
+.glass { position: relative; width: 62px; height: 88px; flex: none; border: 2.6px solid var(--borderStrong); border-radius: 4px 4px 17px 17px / 4px 4px 22px 22px; overflow: hidden; background: rgba(221,236,244,.35); }
+.dark .glass { background: rgba(27,52,66,.5); }
+.glass .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: var(--water); }
+.glass .fill:before { content: ''; position: absolute; left: -14%; right: -14%; top: -5px; height: 10px; border-radius: 50%; background: var(--water); }
+.glass .fill:after { content: ''; position: absolute; left: 8%; right: -4%; top: 2px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.22); }
+.glass i { position: absolute; right: 8px; width: 9px; height: 1.6px; background: var(--borderStrong); opacity: .7; border-radius: 2px; }
+.glass i:nth-of-type(1) { top: 34px; } .glass i:nth-of-type(2) { top: 52px; } .glass i:nth-of-type(3) { top: 70px; }
+.meal-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+.meal-row + .meal-row { border-top: 1px solid var(--border); }
+.check { width: 22px; height: 22px; border-radius: 50%; border: 1.2px solid var(--borderStrong); background: var(--surfaceAlt); display: flex; align-items: center; justify-content: center; flex: none; color: var(--onPrimary); }
+.check.done { background: var(--primary); border-color: var(--primary); }
+.check .ic { width: 13px; height: 13px; }
+.meal-row .m-slot { font-size: 10px; line-height: 1.25; font-weight: 700; color: var(--text2); letter-spacing: .2px; }
+.meal-row .m-name { font-size: 13px; line-height: 1.5; font-weight: 500; }
+
+/* ---------- Onboarding ---------- */
+.welcome { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 24px 10px; overflow: hidden; }
+.welcome .w-logo { width: 102px; height: 102px; border-radius: 27px; object-fit: contain; }
+.welcome .brand { margin-top: 8px; font-size: 32px; line-height: 1.15; font-weight: 800; letter-spacing: 8px; padding-left: 8px; }
+.welcome .tagline { margin-top: 3px; font-size: 15.5px; line-height: 1.25; font-weight: 600; color: var(--text2); }
+.welcome h1 { margin: 16px 0 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.35px; }
+.welcome .lead { margin: 9px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--text2); }
+.w-features { width: 100%; margin-top: 15px; text-align: left; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; }
+.w-feature { display: flex; align-items: center; gap: 11px; font-size: 13px; line-height: 1.35; font-weight: 500; }
+.w-feature .badge { width: 34px; height: 34px; border-radius: 11px; background: var(--primaryContainer); color: var(--onPrimaryContainer); }
+.w-feature .badge .ic { width: 17px; height: 17px; }
+.welcome .btn { width: 100%; margin-top: 16px; }
+.welcome .dev { margin-top: 11px; font-size: 9.5px; line-height: 1.4; font-weight: 700; letter-spacing: 1.7px; color: var(--text2); opacity: .8; }
+
+/* ---------- Workouts ---------- */
+.segment { display: flex; padding: 4px; gap: 0; background: var(--surfaceAlt); border-radius: 16px; margin-bottom: 2px; }
+.segment div { flex: 1; text-align: center; padding: 9px 4px; border-radius: 12px; font-size: 13px; line-height: 1.2; font-weight: 600; color: var(--text2); }
+.segment div.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.week { display: flex; gap: 5px; }
+.day { flex: 1; padding: 8px 1px 7px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
+.day .dow { font-size: 9.5px; font-weight: 700; color: var(--text2); line-height: 1.2; }
+.day .num { margin-top: 4px; font-size: 16px; font-weight: 600; line-height: 1.15; }
+.day .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); margin: 6px auto 0; }
+.day.today { background: var(--primary); border-color: var(--primary); color: var(--onPrimary); }
+.day.today .dow { color: rgba(255,255,255,.85); }
+.day.today .dot { background: var(--lime); }
+.day.done .dot { width: auto; height: auto; background: none; color: var(--primary); display: flex; justify-content: center; }
+.plan-head { display: flex; align-items: center; gap: 7px; }
+.plan-card h2 { margin: 10px 0 6px; font-size: 21px; line-height: 1.25; font-weight: 600; }
+.plan-card .meta { color: var(--text2); }
+.plan-card .btn { margin-top: 12px; height: 44px; }
+.plan-actions { display: flex; gap: 8px; margin-top: 8px; }
+.plan-actions .btn { margin-top: 0; flex: 1; height: 41px; font-size: 12.5px; }
+.ex-list { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+.ex-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; line-height: 1.3; }
+.ex-row .n { width: 19px; height: 19px; border-radius: 7px; background: var(--primaryContainer); color: var(--onPrimaryContainer); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.ex-row .r { margin-left: auto; font-size: 11px; color: var(--text2); font-weight: 600; white-space: nowrap; }
+
+/* ---------- Player ---------- */
+.player { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px 20px 10px; }
+.p-top { display: flex; align-items: center; gap: 9px; }
+.p-round { width: 38px; height: 38px; border-radius: 50%; background: var(--surfaceAlt); color: var(--text); display: flex; align-items: center; justify-content: center; flex: none; }
+.p-round .ic { width: 19px; height: 19px; }
+.p-title { flex: 1; min-width: 0; }
+.p-title b { display: block; font-size: 14.5px; line-height: 1.3; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-title span { display: block; font-size: 10.5px; line-height: 1.3; font-weight: 700; color: var(--text2); }
+.p-round.on { background: var(--primaryContainer); color: var(--primary); }
+.progress { height: 6px; border-radius: 4px; background: var(--surfaceAlt); margin-top: 11px; overflow: hidden; flex: none; }
+.progress i { display: block; height: 100%; width: 32%; background: var(--primary); border-radius: 4px; }
+.art { flex: 1; min-height: 0; margin: 11px 0 10px; border-radius: 24px; overflow: hidden; background: radial-gradient(circle at 50% 38%, #294838 0%, #172A20 52%, #101B15 100%); position: relative; }
+.art svg { width: 100%; height: 100%; }
+.art .art-tag { position: absolute; left: 12px; top: 12px; padding: 5px 9px; border-radius: 999px; font-size: 9.5px; font-weight: 700; letter-spacing: .6px; color: var(--lime); background: rgba(168,204,90,.13); }
+.p-tags { display: flex; align-items: center; gap: 7px; }
+.p-tags .right { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--text2); }
+.p-name { margin: 7px 0 0; font-size: 22px; line-height: 1.25; font-weight: 600; }
+.p-clock { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+.p-clock .big { font-size: 33px; line-height: 1.1; font-weight: 700; letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
+.p-clock .lab { font-size: 10px; line-height: 1.3; font-weight: 700; color: var(--text2); letter-spacing: .2px; }
+.p-clock .det { font-size: 12px; line-height: 1.35; font-weight: 500; }
+.p-clock .reps { margin-left: auto; text-align: center; flex: none; }
+.p-clock .reps b { display: block; font-size: 21px; line-height: 1.1; font-weight: 600; color: var(--primary); }
+.p-clock .reps span { display: block; font-size: 9.5px; font-weight: 700; color: var(--text2); margin-top: 2px; }
+.p-done { margin-top: 9px; height: 44px; }
+.transport { display: flex; align-items: center; justify-content: space-evenly; margin-top: 8px; padding-top: 2px; }
+.tr-item { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; color: var(--text2); width: 62px; }
+.tr-item .ic { width: 25px; height: 25px; color: var(--text); }
+.tr-pause { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; color: var(--text2); }
+.tr-pause .circle { width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; }
+.tr-pause .circle .ic { width: 26px; height: 26px; }
+
+/* ---------- Meals ---------- */
+.meal-hero { border-radius: 20px; padding: 15px 16px 14px; background: linear-gradient(150deg, var(--heroTop), #1B3024); color: var(--onHero); position: relative; overflow: hidden; }
+.meal-hero:before { content: ''; position: absolute; width: 150px; height: 150px; border-radius: 50%; right: -55px; top: -75px; background: rgba(184,222,102,.08); }
+.meal-hero > * { position: relative; z-index: 1; }
+.mh-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.mh-cap { font-size: 9.5px; font-weight: 700; letter-spacing: .9px; color: var(--onHeroMuted); }
+.mh-kcal { margin-top: 3px; display: flex; align-items: baseline; gap: 5px; }
+.mh-kcal b { font-size: 29px; line-height: 1.1; font-weight: 700; letter-spacing: -.5px; }
+.mh-kcal span { font-size: 11.5px; font-weight: 700; color: var(--onHeroMuted); }
+.mh-right { text-align: right; }
+.mh-right .sub { color: var(--onHeroMuted); margin-top: 5px; font-size: 10px; }
+.macros { display: flex; gap: 7px; margin-top: 11px; }
+.macro { flex: 1; border-radius: 13px; background: rgba(255,255,255,.08); padding: 7px 10px; }
+.macro span { display: block; font-size: 9.5px; font-weight: 700; color: var(--onHeroMuted); }
+.macro b { display: block; font-size: 13px; line-height: 1.35; font-weight: 600; color: var(--onHero); }
+.note { display: flex; gap: 7px; margin: 9px 2px 10px; font-size: 11px; line-height: 1.45; color: var(--text2); }
+.note .ic { width: 14px; height: 14px; margin-top: 1px; }
+.meal-card { padding: 13px; margin-top: 10px; }
+.meal-top { display: flex; gap: 11px; }
+.meal-art { width: 88px; height: 88px; border-radius: 18px; overflow: hidden; flex: none; background: #F4EADB; }
+.meal-art svg { width: 100%; height: 100%; }
+.meal-info { flex: 1; min-width: 0; }
+.meal-cap { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 9.5px; line-height: 1.3; font-weight: 700; letter-spacing: .55px; color: var(--primary); }
+.meal-info h2 { margin: 3px 0 3px; font-size: 17px; line-height: 1.25; font-weight: 700; }
+.meal-info .desc { font-size: 10.8px; line-height: 1.4; color: var(--text2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meal-info .serving { display: inline-block; margin-top: 6px; padding: 3px 7px; border-radius: 999px; background: var(--surfaceAlt); font-size: 9.5px; font-weight: 600; color: var(--text2); }
+.meal-info .nut { margin-top: 5px; font-size: 10px; font-weight: 700; color: var(--text2); }
+.meal-actions { display: flex; gap: 8px; margin-top: 11px; }
+.mbtn { flex: 1; height: 39px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11.5px; font-weight: 700; background: var(--surfaceAlt); color: var(--text); border: 1px solid var(--border); white-space: nowrap; }
+.mbtn .ic { width: 15px; height: 15px; }
+.mbtn.primary { background: var(--primary); color: var(--onPrimary); border-color: transparent; }
+
+/* ---------- Progress ---------- */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 11px 14px; height: 55px; display: flex; flex-direction: column; justify-content: center; }
+.stat b { font-size: 22px; line-height: 1.1; font-weight: 700; letter-spacing: -.3px; }
+.stat span { margin-top: 1px; font-size: 10.5px; line-height: 1.3; font-weight: 600; color: var(--text2); }
+.chart-card { padding: 14px 16px 12px; }
+.chart-head { display: flex; align-items: center; justify-content: space-between; }
+.chart-head b { display: block; font-size: 13px; line-height: 1.35; font-weight: 600; }
+.chart-head span { display: block; font-size: 10.5px; line-height: 1.35; color: var(--text2); }
+.chart-head .ic { width: 18px; height: 18px; color: var(--primary); }
+.bars { display: flex; align-items: flex-end; gap: 8px; height: 88px; margin-top: 9px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; height: 100%; }
+.bar { width: 17px; border-radius: 6px 6px 3px 3px; background: var(--primary); opacity: .38; min-height: 4px; }
+.bar-col.hi .bar { opacity: 1; }
+.bar-col span { font-size: 9.5px; line-height: 1.2; font-weight: 700; color: var(--text2); }
+.bar-col.hi span { color: var(--primary); }
+.miles { padding: 8px 13px; }
+.mile { display: flex; align-items: center; gap: 9px; padding: 6px 0; font-size: 12px; line-height: 1.35; font-weight: 600; }
+.mile + .mile { border-top: 1px solid var(--border); }
+.mile .mcheck { width: 24px; height: 24px; border-radius: 50%; background: var(--primaryContainer); color: var(--onPrimaryContainer); display: flex; align-items: center; justify-content: center; flex: none; }
+.mile .mcheck .ic { width: 13px; height: 13px; }
+.mile.off { color: var(--text2); font-weight: 500; }
+.mile.off .mcheck { background: var(--surfaceAlt); color: var(--text2); opacity: .7; }
+.pill-done { margin-left: auto; padding: 3px 8px; border-radius: 999px; background: var(--primaryContainer); color: var(--onPrimaryContainer); font-size: 9.5px; font-weight: 700; }
+
+/* Urdu screen adjustments */
+.rtl .status { direction: ltr; }
+.ur .page-head { padding: 2px 0 4px; }
+.ur .page-head h1 { font-size: 24px; line-height: 1.65; padding-top: 0; }
+.ur .page-head p { font-size: 11px; line-height: 1.8; margin-top: 0; }
+.ur .page-head .logo { margin-top: 4px; }
+.ur .sec-title h3 { font-size: 15px; line-height: 1.8; }
+.ur .sec-title span { font-size: 11px; line-height: 1.8; letter-spacing: 0; }
+.ur .sec-title { margin: 5px 0 2px; }
+.ur .hero { padding: 11px 18px 15px; }
+.ur .hero h2 { font-size: 21px; line-height: 1.75; margin: 1px 0 0; }
+.ur .hero .tag { font-size: 10.5px; padding: 1px 10px; line-height: 1.75; letter-spacing: 0; }
+.ur .hero .meta { font-size: 11px; line-height: 1.65; }
+.ur .hero .btn { font-size: 13.5px; line-height: 1.5; margin-top: 6px; height: 41px; }
+.ur .water-card { padding: 12px 14px 13px; }
+.ur .water-card .water-body { margin-top: 0 !important; }
+.ur .water-title { font-size: 14px; line-height: 1.75; }
+.ur .sub { font-size: 10.5px; line-height: 1.75; }
+.ur .water-num { font-size: 26px; line-height: 1.15; }
+.ur .water-btns { margin-top: 8px; }
+.ur .water-btns .btn { font-size: 12px; line-height: 1.4; height: 40px; }
+.ur .water-btns .btn-round { width: 40px; height: 40px; }
+.ur .meal-row { padding: 2px 0; }
+.ur .meal-row .m-slot { line-height: 1.5; }
+.ur .meal-row .m-name { font-size: 12px; line-height: 1.75; }
+.ur .nav-item { font-size: 9.5px; line-height: 1.25; padding-top: 1px; }
+.ur .nav-item .ico-wrap { height: 25px; }
+
+/* Workouts: keep the whole plan card and its actions above the bottom bar */
+.phone[data-screen="workouts"] .page-head { padding: 5px 0 5px; }
+.phone[data-screen="workouts"] .segment div { padding: 8px 4px; }
+.phone[data-screen="workouts"] .sec-title { margin: 10px 0 7px; }
+.phone[data-screen="workouts"] .plan-card { padding: 14px 16px 13px; }
+.phone[data-screen="workouts"] .plan-card h2 { margin: 7px 0 4px; font-size: 20px; }
+.phone[data-screen="workouts"] .ex-list { margin-top: 8px; padding-top: 7px; gap: 4px; }
+.phone[data-screen="workouts"] .plan-card .btn { margin-top: 9px; height: 42px; }
+.phone[data-screen="workouts"] .plan-actions { margin-top: 7px; }
+.phone[data-screen="workouts"] .plan-actions .btn { height: 38px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 2.5 11.2h2.7V21h5.2v-5.8h3.2V21h5.2v-9.8h2.7L12 3Z"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path fill="currentColor" d="M3.2 9.4h1.9v5.2H3.2zM5.8 7.3h3.1v9.4H5.8zM15.1 7.3h3.1v9.4h-3.1zM18.9 9.4h1.9v5.2h-1.9zM8.9 10.8h6.2v2.4H8.9z"/></symbol>
+    <symbol id="i-meal" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2.8h2.1v6.7h1V2.8h2v6.7c0 2-1.4 3.6-3.2 3.9V21H6.8v-7.6C5 13.1 3.7 11.5 3.7 9.5V2.8h1.9v6.7h1.1V2.8H7Zm9.2 0c2.4 0 3.9 2.6 3.9 6.4V14h-2.2v7h-2.2V2.8h.5Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20V10.2h3.4V20H4Zm6.3 0V4h3.4v16h-3.4Zm6.3 0v-6.8H20V20h-3.4Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path fill="currentColor" d="M19.14 12.94a7.43 7.43 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39 1a7.36 7.36 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7.5 7.5 0 0 0-1.62.94l-2.39-1a.5.5 0 0 0-.61.22L2.79 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.43 7.43 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-1a7.36 7.36 0 0 0 1.62.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7.5 7.5 0 0 0 1.62-.94l2.39 1a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6L19 12 8 5.2Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M6 6.2 14.6 12 6 17.8V6.2ZM15.5 6h2.3v12h-2.3z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M18 6.2V17.8L9.4 12 18 6.2ZM6.2 6h2.3v12H6.2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.6 5 5.2L19.8 6.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6c3.7 4.6 6.4 7.9 6.4 11.5A6.4 6.4 0 0 1 5.6 14.1c0-3.6 2.7-6.9 6.4-11.5Z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 7 4 11.5 8.5 16M4.5 11.5h9.7a5 5 0 0 1 0 10h-2"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.6v4l2.6 1.7M9.5 2.8h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.7" fill="currentColor"/><circle cx="16.5" cy="16" r="2.7" fill="currentColor"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14m0 0-3.5-3.5M18 8l-3.5 3.5M20 16H6m0 0 3.5 3.5M6 16l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.4v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5-4-4L4 16v4Zm9.6-13.4 4 4M4 20l4.2-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v4M8 20h8M9 17h6v3H9z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================== 01 HOME ============================== -->
+<section class="phone dark active" data-screen="home">
+  <div class="status"><span>9:41</span><div class="sicons"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="batt"><i></i></div></div></div>
+  <div class="scroll">
+    <div class="page-head">
+      <div><h1>Good morning</h1><p>Saturday, 19 December</p></div>
+      <img class="logo" src="../../app/src/main/res/drawable-nodpi/logo_mark.png" alt="VFITRA">
+    </div>
+    <div class="sec-title"><h3>Today's workout</h3></div>
+    <div class="hero">
+      <div class="hero-top"><span class="tag lime">TODAY'S WORKOUT</span><span class="tag hero-dim">Full body</span></div>
+      <h2>Full Body Foundation</h2>
+      <div class="meta"><svg class="ic"><use href="#i-timer"/></svg><span>20 min</span><span class="gap"></span><svg class="ic"><use href="#i-dumbbell"/></svg><span>5 exercises</span></div>
+      <div class="btn btn-lime"><svg class="ic"><use href="#i-play"/></svg>Start workout</div>
+    </div>
+    <div class="sec-title"><h3>Water</h3><span>MANAGE</span></div>
+    <div class="card water-card">
+      <div class="water-body" style="margin-top:0">
+        <div class="water-left">
+          <div class="water-top">
+            <div class="badge"><svg class="ic"><use href="#i-drop"/></svg></div>
+            <div><div class="water-title">600 ml of 2,000 ml</div><div class="sub">1.4 L left</div></div>
+          </div>
+          <div style="margin-top:10px"><div class="water-num">30%</div><div class="sub">One tap = 200 ml</div></div>
+        </div>
+        <div class="glass"><div class="fill"></div><i></i><i></i><i></i></div>
+      </div>
+      <div class="water-btns">
+        <div class="btn btn-water"><svg class="ic"><use href="#i-plus"/></svg>+200 ml</div>
+        <div class="btn btn-soft"><svg class="ic"><use href="#i-edit"/></svg>Custom</div>
+        <div class="btn-round"><svg class="ic"><use href="#i-undo"/></svg></div>
+      </div>
+    </div>
+    <div class="sec-title"><h3>Today's meals</h3><span>MEAL PLAN</span></div>
+    <div class="card" style="padding:14px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600"><span>Today's meals</span><span style="font-size:11px;color:var(--text2);font-weight:700">1 of 4 eaten</span></div>
+      <div style="margin-top:8px">
+        <div class="meal-row"><div class="check done"><svg class="ic"><use href="#i-check"/></svg></div><div><div class="m-slot">BREAKFAST</div><div class="m-name">Chana Chaat</div></div></div>
+        <div class="meal-row"><div class="check"></div><div><div class="m-slot">LUNCH</div><div class="m-name">Daal Chawal</div></div></div>
+        <div class="meal-row"><div class="check"></div><div><div class="m-slot">EVENING SNACK</div><div class="m-name">Fruit &amp; Date Plate</div></div></div>
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item active"><div class="ico-wrap"><svg class="ic"><use href="#i-home"/></svg></div><span>Home</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-dumbbell"/></svg></div><span>Workouts</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-meal"/></svg></div><span>Meals</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-chart"/></svg></div><span>Progress</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-settings"/></svg></div><span>Settings</span></div>
+  </nav>
+</section>
+
+<!-- ============================== 02 ONBOARDING ============================== -->
+<section class="phone light" data-screen="onboarding">
+  <div class="status"><span>9:41</span><div class="sicons"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="batt"><i></i></div></div></div>
+  <div class="welcome">
+    <img class="w-logo" src="../../app/src/main/res/drawable-nodpi/logo_mark.png" alt="VFITRA">
+    <div class="brand">VFITRA</div>
+    <div class="tagline">Your home fitness coach</div>
+    <h1>Train at home.<br>Feel stronger every day.</h1>
+    <p class="lead">A personal fitness coach in your pocket. No gym, no account, no subscriptions. Your data stays on this device.</p>
+    <div class="card w-features">
+      <div class="w-feature"><div class="badge"><svg class="ic"><use href="#i-dumbbell"/></svg></div><span>No equipment · home friendly</span></div>
+      <div class="w-feature"><div class="badge"><svg class="ic"><use href="#i-meal"/></svg></div><span>Simple home foods, balanced through the day.</span></div>
+      <div class="w-feature"><div class="badge"><svg class="ic"><use href="#i-lock"/></svg></div><span>Private &amp; offline · no account</span></div>
+    </div>
+    <div class="btn btn-primary"><svg class="ic"><use href="#i-dumbbell"/></svg>Build my plan</div>
+    <div class="dev">DEVELOPED BY ASHAR ABBAS</div>
+  </div>
+</section>
+
+<!-- ============================== 03 WORKOUTS ============================== -->
+<section class="phone light" data-screen="workouts">
+  <div class="status"><span>9:41</span><div class="sicons"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="batt"><i></i></div></div></div>
+  <div class="scroll">
+    <div class="page-head"><div><h1>Move with purpose</h1><p>No equipment · home friendly</p></div></div>
+    <div class="segment"><div class="on">Weekly plan</div><div>Exercise library</div></div>
+    <div class="sec-title"><h3>This week</h3></div>
+    <div class="week">
+      <div class="day done"><div class="dow">Mon</div><div class="num">14</div><div class="dot"><svg class="ic" style="width:12px;height:12px"><use href="#i-check"/></svg></div></div>
+      <div class="day"><div class="dow">Tue</div><div class="num">15</div><div class="dot" style="background:#CECDC3"></div></div>
+      <div class="day done"><div class="dow">Wed</div><div class="num">16</div><div class="dot"><svg class="ic" style="width:12px;height:12px"><use href="#i-check"/></svg></div></div>
+      <div class="day"><div class="dow">Thu</div><div class="num">17</div><div class="dot" style="background:#CECDC3"></div></div>
+      <div class="day"><div class="dow">Fri</div><div class="num">18</div><div class="dot"></div></div>
+      <div class="day today"><div class="dow">Sat</div><div class="num">19</div><div class="dot"></div></div>
+      <div class="day"><div class="dow">Sun</div><div class="num">20</div><div class="dot" style="background:#CECDC3"></div></div>
+    </div>
+    <div class="sec-title" style="margin-top:14px"></div>
+    <div class="card plan-card">
+      <div class="plan-head"><span class="tag green">Full body</span><span class="tag">TODAY</span></div>
+      <h2>Full Body Foundation</h2>
+      <div class="meta"><svg class="ic"><use href="#i-timer"/></svg><span>20 min</span><span class="gap"></span><svg class="ic"><use href="#i-dumbbell"/></svg><span>5 exercises</span></div>
+      <div class="ex-list">
+        <div class="ex-row"><span class="n">1</span><span>Jumping Jacks</span><span class="r">2 × 30 sec</span></div>
+        <div class="ex-row"><span class="n">2</span><span>Bodyweight Squat</span><span class="r">2 × 12 reps</span></div>
+        <div class="ex-row"><span class="n">3</span><span>Incline Push-ups</span><span class="r">2 × 10 reps</span></div>
+        <div class="ex-row"><span class="n">+</span><span>Glute Bridge · Plank</span><span class="r">2 more</span></div>
+      </div>
+      <div class="btn btn-primary"><svg class="ic"><use href="#i-play"/></svg>Start session</div>
+      <div class="plan-actions"><div class="btn btn-soft"><svg class="ic"><use href="#i-swap"/></svg>Move day</div><div class="btn btn-soft"><svg class="ic"><use href="#i-edit"/></svg>Edit preferences</div></div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-home"/></svg></div><span>Home</span></div>
+    <div class="nav-item active"><div class="ico-wrap"><svg class="ic"><use href="#i-dumbbell"/></svg></div><span>Workouts</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-meal"/></svg></div><span>Meals</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-chart"/></svg></div><span>Progress</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-settings"/></svg></div><span>Settings</span></div>
+  </nav>
+</section>
+
+<!-- ============================== 04 PLAYER ============================== -->
+<section class="phone dark" data-screen="player">
+  <div class="status"><span>9:41</span><div class="sicons"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="batt"><i></i></div></div></div>
+  <div class="player">
+    <div class="p-top">
+      <div class="p-round"><svg class="ic"><use href="#i-close"/></svg></div>
+      <div class="p-title"><b>Full Body Foundation</b><span>2 of 5</span></div>
+      <div class="p-round on"><svg class="ic"><use href="#i-voice"/></svg></div>
+      <div class="p-round on"><svg class="ic"><use href="#i-music"/></svg></div>
+    </div>
+    <div class="progress"><i></i></div>
+    <div class="art">
+      <span class="art-tag">FORM GUIDE</span>
+      <svg viewBox="0 0 320 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="48%" r="52%"><stop offset="0" stop-color="#4E7A5E" stop-opacity=".55"/><stop offset="1" stop-color="#1B3025" stop-opacity="0"/></radialGradient>
+          <linearGradient id="legG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F5EF"/><stop offset="1" stop-color="#BECABF"/></linearGradient>
+        </defs>
+        <ellipse cx="160" cy="222" rx="112" ry="15" fill="#000" opacity=".32"/>
+        <ellipse cx="160" cy="132" rx="132" ry="118" fill="url(#glow)"/>
+        <!-- back leg -->
+        <path d="M158 146 C180 150 196 166 200 178 C204 190 200 202 190 214" fill="none" stroke="#9FABA2" stroke-width="21" stroke-linecap="round" opacity=".65"/>
+        <path d="M188 210 L212 214" fill="none" stroke="#9FABA2" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+        <!-- torso -->
+        <path d="M170 94 C164 112 158 130 154 148" fill="none" stroke="#EDF2EC" stroke-width="27" stroke-linecap="round"/>
+        <path d="M159 110 C163 124 160 136 156 142" fill="none" stroke="#A8CC5A" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+        <!-- head -->
+        <circle cx="177" cy="72" r="17" fill="#E7C9A9"/>
+        <path d="M160 70 C162 54 180 50 192 58 C196 61 197 66 196 69 C188 62 174 62 165 72 Z" fill="#1B201C"/>
+        <!-- arms forward -->
+        <path d="M172 100 C190 106 206 110 224 110" fill="none" stroke="#EDF2EC" stroke-width="15" stroke-linecap="round"/>
+        <path d="M222 110 L240 108" fill="none" stroke="#E7C9A9" stroke-width="12" stroke-linecap="round"/>
+        <path d="M176 114 C196 118 208 122 224 122" fill="none" stroke="#BECABF" stroke-width="13" stroke-linecap="round" opacity=".85"/>
+        <!-- front leg -->
+        <path d="M153 148 C130 152 112 164 104 180 C98 192 100 204 108 216" fill="none" stroke="url(#legG)" stroke-width="24" stroke-linecap="round"/>
+        <path d="M110 214 L82 218" fill="none" stroke="#A8CC5A" stroke-width="14" stroke-linecap="round"/>
+        <path d="M84 218 L62 219" fill="none" stroke="#EDF2EC" stroke-width="11" stroke-linecap="round"/>
+        <!-- highlight -->
+        <path d="M110 180 C105 190 106 200 111 208" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".4"/>
+        <circle cx="256" cy="62" r="4" fill="#A8CC5A" opacity=".8"/>
+        <circle cx="56" cy="96" r="3" fill="#A8CC5A" opacity=".5"/>
+        <circle cx="272" cy="170" r="2.5" fill="#EDF2EC" opacity=".4"/>
+      </svg>
+    </div>
+    <div class="p-tags"><span class="tag green">Set 2 of 3</span><span class="right">Set 2 of 3</span></div>
+    <h2 class="p-name">Bodyweight Squat</h2>
+    <div class="p-clock">
+      <div class="big">0:18</div>
+      <div><div class="lab">ELAPSED</div><div class="det">Target: 12 reps</div></div>
+      <div class="reps"><b>12</b><span>REPS</span></div>
+    </div>
+    <div class="btn btn-primary p-done"><svg class="ic"><use href="#i-check"/></svg>Set done</div>
+    <div class="transport">
+      <div class="tr-item"><svg class="ic"><use href="#i-prev"/></svg><span>Previous</span></div>
+      <div class="tr-pause"><div class="circle"><svg class="ic"><use href="#i-pause"/></svg></div><span>Pause</span></div>
+      <div class="tr-item"><svg class="ic"><use href="#i-next"/></svg><span>Skip</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 05 MEALS ============================== -->
+<section class="phone light" data-screen="meals">
+  <div class="status"><span>9:41</span><div class="sicons"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="batt"><i></i></div></div></div>
+  <div class="scroll">
+    <div class="page-head"><div><h1>Eat well, feel well</h1><p>Simple home foods, balanced through the day.</p></div></div>
+    <div class="meal-hero">
+      <div class="mh-top">
+        <div><div class="mh-cap">TODAY'S PLATE</div><div class="mh-kcal"><b>1,280</b><span>kcal</span></div></div>
+        <div class="mh-right"><span class="tag hero">2 of 4 eaten</span><div class="sub">Today's plate</div></div>
+      </div>
+      <div class="macros">
+        <div class="macro"><span>Protein</span><b>49 g</b></div>
+        <div class="macro"><span>Carbs</span><b>200 g</b></div>
+        <div class="macro"><span>Fat</span><b>35 g</b></div>
+      </div>
+    </div>
+    <div class="note"><svg class="ic"><use href="#i-info"/></svg><span>Aim for balance, not perfection. Serving sizes are a guide; adjust to your hunger.</span></div>
+    <div class="card meal-card" style="margin-top:0">
+      <div class="meal-top">
+        <div class="meal-art">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" fill="#F4EADB"/>
+            <circle cx="50" cy="58" r="36" fill="#FFFFFF"/>
+            <circle cx="50" cy="58" r="29" fill="#E9D9B8"/>
+            <g fill="#D9A441"><circle cx="39" cy="51" r="7"/><circle cx="52" cy="44" r="7"/><circle cx="63" cy="53" r="7"/><circle cx="44" cy="64" r="7"/><circle cx="57" cy="65" r="7"/></g>
+            <g fill="#F0BE62"><circle cx="40" cy="50" r="2"/><circle cx="53" cy="44" r="2"/><circle cx="58" cy="64" r="2"/></g>
+            <circle cx="66" cy="44" r="5" fill="#D9534F"/><circle cx="34" cy="59" r="5" fill="#6FA35B"/><circle cx="52" cy="57" r="4" fill="#F2E4C9"/>
+            <circle cx="70" cy="66" r="5" fill="#F3D46B"/>
+          </svg>
+        </div>
+        <div class="meal-info">
+          <div class="meal-cap"><span>BREAKFAST</span><span style="color:var(--success);display:flex;align-items:center;gap:3px;letter-spacing:0;font-size:10px"><svg class="ic" style="width:12px;height:12px"><use href="#i-check"/></svg>Eaten</span></div>
+          <h2>Chana Chaat</h2>
+          <div class="desc">Boiled chickpeas with tomato, cucumber, lemon and mild spices.</div>
+          <span class="serving">1 bowl (200 g)</span>
+          <div class="nut">280 kcal · Protein 12 g</div>
+        </div>
+      </div>
+      <div class="meal-actions"><div class="mbtn"><svg class="ic"><use href="#i-swap"/></svg>Swap meal</div><div class="mbtn primary"><svg class="ic"><use href="#i-check"/></svg>Eaten</div></div>
+    </div>
+    <div class="card meal-card">
+      <div class="meal-top">
+        <div class="meal-art">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" fill="#F2E7D5"/>
+            <ellipse cx="50" cy="67" rx="40" ry="22" fill="#FFFFFF"/>
+            <ellipse cx="50" cy="64" rx="31" ry="17" fill="#F7F2E7"/>
+            <path d="M26 56 C36 38 64 38 75 56 C66 49 58 46 50 46 C42 46 34 50 26 56Z" fill="#FFFDF7"/>
+            <g fill="#FFFFFF"><circle cx="42" cy="48" r="2"/><circle cx="52" cy="45" r="2"/><circle cx="60" cy="49" r="2"/><circle cx="48" cy="52" r="2"/></g>
+            <circle cx="50" cy="72" r="19" fill="#C88C2C"/>
+            <circle cx="50" cy="72" r="14" fill="#E0AC43"/>
+            <path d="M42 70 C46 65 54 65 58 70" fill="none" stroke="#F6D779" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="65" cy="80" r="4" fill="#6FA35B"/><circle cx="35" cy="82" r="4" fill="#D9534F"/>
+          </svg>
+        </div>
+        <div class="meal-info">
+          <div class="meal-cap"><span>LUNCH</span></div>
+          <h2>Daal Chawal</h2>
+          <div class="desc">Yellow daal with steamed rice and a fresh cucumber-tomato salad.</div>
+          <span class="serving">1 bowl daal + 1 cup rice</span>
+          <div class="nut">420 kcal · Protein 15 g</div>
+        </div>
+      </div>
+      <div class="meal-actions"><div class="mbtn"><svg class="ic"><use href="#i-swap"/></svg>Swap meal</div><div class="mbtn primary"><svg class="ic"><use href="#i-check"/></svg>Mark as eaten</div></div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-home"/></svg></div><span>Home</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-dumbbell"/></svg></div><span>Workouts</span></div>
+    <div class="nav-item active"><div class="ico-wrap"><svg class="ic"><use href="#i-meal"/></svg></div><span>Meals</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-chart"/></svg></div><span>Progress</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-settings"/></svg></div><span>Settings</span></div>
+  </nav>
+</section>
+
+<!-- ============================== 06 PROGRESS ============================== -->
+<section class="phone light" data-screen="progress">
+  <div class="status"><span>9:41</span><div class="sicons"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="batt"><i></i></div></div></div>
+  <div class="scroll">
+    <div class="page-head"><div><h1>Your progress</h1><p>Small steps, repeated often, become strength.</p></div></div>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>Workouts</span></div>
+      <div class="stat"><b>240</b><span>Minutes</span></div>
+      <div class="stat"><b>3</b><span>This week</span></div>
+      <div class="stat"><b>75%</b><span>Consistency</span></div>
+      <div class="stat"><b>180</b><span>Sets</span></div>
+      <div class="stat"><b>912</b><span>Reps</span></div>
+    </div>
+    <div class="sec-title"><h3>Weekly activity</h3></div>
+    <div class="card chart-card">
+      <div class="chart-head"><div><b>Minutes per day</b><span>79 min</span></div><svg class="ic"><use href="#i-trend"/></svg></div>
+      <div class="bars">
+        <div class="bar-col"><div class="bar" style="height:62%"></div><span>Mon</span></div>
+        <div class="bar-col"><div class="bar" style="height:4px"></div><span>Tue</span></div>
+        <div class="bar-col"><div class="bar" style="height:80%"></div><span>Wed</span></div>
+        <div class="bar-col"><div class="bar" style="height:4px"></div><span>Thu</span></div>
+        <div class="bar-col"><div class="bar" style="height:48%"></div><span>Fri</span></div>
+        <div class="bar-col hi"><div class="bar" style="height:92%"></div><span>Sat</span></div>
+        <div class="bar-col"><div class="bar" style="height:4px"></div><span>Sun</span></div>
+      </div>
+    </div>
+    <div class="sec-title"><h3>Milestones</h3></div>
+    <div class="card miles">
+      <div class="mile"><div class="mcheck"><svg class="ic"><use href="#i-check"/></svg></div><span>First workout complete</span><span class="pill-done">Done</span></div>
+      <div class="mile"><div class="mcheck"><svg class="ic"><use href="#i-check"/></svg></div><span>3 workouts completed</span><span class="pill-done">Done</span></div>
+      <div class="mile"><div class="mcheck"><svg class="ic"><use href="#i-check"/></svg></div><span>10 workouts completed</span><span class="pill-done">Done</span></div>
+      <div class="mile"><div class="mcheck"><svg class="ic"><use href="#i-check"/></svg></div><span>3 or more active days in a week</span><span class="pill-done">Done</span></div>
+      <div class="mile off"><div class="mcheck"><svg class="ic"><use href="#i-trophy"/></svg></div><span>25 workouts completed</span></div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-home"/></svg></div><span>Home</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-dumbbell"/></svg></div><span>Workouts</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-meal"/></svg></div><span>Meals</span></div>
+    <div class="nav-item active"><div class="ico-wrap"><svg class="ic"><use href="#i-chart"/></svg></div><span>Progress</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-settings"/></svg></div><span>Settings</span></div>
+  </nav>
+</section>
+
+<!-- ============================== 07 URDU HOME ============================== -->
+<section class="phone dark rtl ur" data-screen="urdu">
+  <div class="status"><span>9:41</span><div class="sicons"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="batt"><i></i></div></div></div>
+  <div class="scroll">
+    <div class="page-head"><div><h1>صبح بخیر</h1><p>ہفتہ، 19 دسمبر</p></div><img class="logo" src="../../app/src/main/res/drawable-nodpi/logo_mark.png" alt="VFITRA"></div>
+    <div class="sec-title"><h3>آج کی ورزش</h3></div>
+    <div class="hero">
+      <div class="hero-top"><span class="tag lime">آج کی ورزش</span><span class="tag hero-dim">پورا جسم</span></div>
+      <h2>پورے جسم کی بنیاد</h2>
+      <div class="meta"><svg class="ic"><use href="#i-timer"/></svg><span>20 منٹ</span><span class="gap"></span><svg class="ic"><use href="#i-dumbbell"/></svg><span>5 حرکات</span></div>
+      <div class="btn btn-lime"><svg class="ic"><use href="#i-play"/></svg>ورزش شروع کریں</div>
+    </div>
+    <div class="sec-title"><h3>پانی</h3><span>سنبھالیں</span></div>
+    <div class="card water-card">
+      <div class="water-body" style="margin-top:0">
+        <div class="water-left">
+          <div class="water-top">
+            <div class="badge"><svg class="ic"><use href="#i-drop"/></svg></div>
+            <div><div class="water-title">600 ملی لیٹر از 2,000</div><div class="sub">1.4 لیٹر باقی</div></div>
+          </div>
+          <div style="margin-top:7px"><div class="water-num">30%</div><div class="sub">ایک ٹیپ = 200 ملی لیٹر</div></div>
+        </div>
+        <div class="glass"><div class="fill"></div><i></i><i></i><i></i></div>
+      </div>
+      <div class="water-btns">
+        <div class="btn btn-water"><svg class="ic"><use href="#i-plus"/></svg>200+ ملی لیٹر</div>
+        <div class="btn btn-soft"><svg class="ic"><use href="#i-edit"/></svg>اپنی مقدار</div>
+        <div class="btn-round"><svg class="ic"><use href="#i-undo"/></svg></div>
+      </div>
+    </div>
+    <div class="sec-title"><h3>آج کے کھانے</h3><span>کھانے کا پلان</span></div>
+    <div class="card" style="padding:10px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600"><span>آج کے کھانے</span><span style="font-size:11px;color:var(--text2);font-weight:700">4 میں سے 1 کھائے</span></div>
+      <div style="margin-top:3px">
+        <div class="meal-row"><div class="check done"><svg class="ic"><use href="#i-check"/></svg></div><div><div class="m-slot">ناشتہ</div><div class="m-name">چنا چاٹ</div></div></div>
+        <div class="meal-row"><div class="check"></div><div><div class="m-slot">دوپہر کا کھانا</div><div class="m-name">دال چاول</div></div></div>
+        <div class="meal-row"><div class="check"></div><div><div class="m-slot">شام کا ناشتہ</div><div class="m-name">پھل اور کھجور</div></div></div>
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item active"><div class="ico-wrap"><svg class="ic"><use href="#i-home"/></svg></div><span>ہوم</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-dumbbell"/></svg></div><span>ورزشیں</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-meal"/></svg></div><span>کھانے</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-chart"/></svg></div><span>پیش رفت</span></div>
+    <div class="nav-item"><div class="ico-wrap"><svg class="ic"><use href="#i-settings"/></svg></div><span>سیٹنگز</span></div>
+  </nav>
+</section>
+
+<script>
+  const wanted = new URLSearchParams(location.search).get('screen') || 'home';
+  document.querySelectorAll('.phone').forEach(el => el.classList.toggle('active', el.dataset.screen === wanted));
+  // Let fonts and the logo finish loading before a screenshot is taken.
+  window.__previewReady = Promise.all([
+    document.fonts.load('700 24px Manrope'),
+    document.fonts.load('400 24px "Noto Nastaliq Urdu"'),
+    ...Array.from(document.images).map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; }))
+  ]).then(() => Promise.all(Array.from(document.images).map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve()))).then(() => document.fonts.ready);
+</script>
+</body>
+</html>

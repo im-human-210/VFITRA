@@ -1,0 +1,24 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+.kotlin
+
+# Signing keys and passwords must never be committed.
+*.jks
+*.keystore
+/keystore.properties
+/signing/
+*.p12
+
+# Local build artifacts. Public downloads live in GitHub Releases.
+/VFITRA.apk
+/dist/
+*.apk
+*.aab

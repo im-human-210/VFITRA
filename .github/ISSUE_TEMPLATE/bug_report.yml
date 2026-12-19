@@ -1,0 +1,89 @@
+name: Bug report
+description: Report something that is broken or does not behave as expected.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve VFITRA. Please search existing issues first.
+
+        Do **not** include personal health details, passwords, tokens or private data in this issue.
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      description: Find it in Settings → About App.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: android_version
+    attributes:
+      label: Android version and device
+      description: For example, Android 14 on Samsung Galaxy A54.
+      placeholder: "Android 14, Samsung Galaxy A54"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Onboarding
+        - Home
+        - Workouts or exercise library
+        - Workout player
+        - Meals
+        - Water tracker
+        - Progress
+        - Reminders or notifications
+        - Settings, theme or language
+        - Installation or update
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Describe the problem in simple words.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps that show the problem.
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: Tell us what should have happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or extra details
+      description: Optional. Remove personal data before attaching a screenshot or log.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and did not find the same problem.
+          required: true
+        - label: I did not include passwords, tokens or private health information.
+          required: true
+        - label: I am using an official release from GitHub Releases.
+          required: false

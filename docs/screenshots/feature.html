@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VFITRA feature graphic</title>
+<style>
+@font-face { font-family: 'Manrope'; src: url('../../app/src/main/res/font/manrope_variable.ttf') format('truetype'); font-weight: 200 800; }
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+html, body { margin: 0; padding: 0; width: 1024px; height: 500px; overflow: hidden; background: #0E1A14; font-family: 'Manrope', sans-serif; }
+.stage { position: relative; width: 1024px; height: 500px; overflow: hidden; background: radial-gradient(circle at 78% 18%, #355A45 0%, #1D3628 38%, #0E1A14 76%); color: #F3F5EF; }
+.stage:before { content: ''; position: absolute; width: 460px; height: 460px; border-radius: 50%; border: 1px solid rgba(190,218,119,.16); right: -170px; top: -190px; }
+.stage:after { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(190,218,119,.10); right: -60px; bottom: -170px; }
+.left { position: absolute; left: 48px; top: 44px; width: 430px; z-index: 3; }
+.brandrow { display: flex; align-items: center; gap: 14px; }
+.brandrow img { width: 76px; height: 76px; border-radius: 20px; object-fit: contain; display: block; }
+.brandrow .name { font-size: 50px; line-height: 1; font-weight: 800; letter-spacing: 7px; }
+.tagline { margin-top: 18px; font-size: 25px; line-height: 1.22; font-weight: 700; letter-spacing: -.3px; }
+.sub { margin-top: 8px; font-size: 15px; line-height: 1.45; font-weight: 500; color: #BECABF; max-width: 390px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; max-width: 410px; }
+.chip { padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.10); color: #EDF2EC; font-size: 12.5px; line-height: 1; font-weight: 700; }
+.chip.lime { background: rgba(190,218,119,.16); border-color: rgba(190,218,119,.30); color: #D7EC9E; }
+.footer { position: absolute; left: 48px; bottom: 30px; display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 700; letter-spacing: .4px; color: #BECABF; z-index: 2; }
+.footer .dot { width: 7px; height: 7px; border-radius: 50%; background: #BEDA77; }
+.phones { position: absolute; right: 22px; top: 54px; width: 530px; height: 440px; z-index: 2; }
+.phone { position: absolute; width: 176px; height: 313px; border-radius: 22px; overflow: hidden; border: 3px solid #0B130F; box-shadow: 0 24px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); background: #000; }
+.phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p1 { left: 12px; top: 66px; transform: rotate(-6deg); }
+.p2 { left: 174px; top: 32px; z-index: 3; transform: rotate(0deg); }
+.p3 { left: 342px; top: 68px; transform: rotate(6deg); }
+.glow { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(190,218,119,.10); filter: blur(4px); right: 90px; top: 90px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="glow"></div>
+  <div class="left">
+    <div class="brandrow">
+      <img src="../../app/src/main/res/drawable-nodpi/logo_mark.png" alt="VFITRA">
+      <div class="name">VFITRA</div>
+    </div>
+    <div class="tagline">Your home fitness coach</div>
+    <div class="sub">Personal workouts, a Pakistani meal planner and water tracking. All offline, all free.</div>
+    <div class="chips">
+      <span class="chip lime">100% free · no ads</span>
+      <span class="chip">28 exercises</span>
+      <span class="chip">No equipment</span>
+      <span class="chip">English &amp; Urdu</span>
+    </div>
+  </div>
+  <div class="phones">
+    <div class="phone p1"><img src="01-home.png" alt=""></div>
+    <div class="phone p2"><img src="04-workout-player.png" alt=""></div>
+    <div class="phone p3"><img src="05-meals.png" alt=""></div>
+  </div>
+  <div class="footer"><span class="dot"></span>PRIVATE &amp; OFFLINE<span style="opacity:.4">·</span>NO ACCOUNT NEEDED</div>
+</div>
+</body>
+</html>
